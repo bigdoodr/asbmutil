@@ -1,5 +1,8 @@
 {
   "changelog": [
+    "2.8 (Apple Business) - 2026/11/04",
+    "2.7 (Apple Business) - 2026/10/29",
+    "1.8 (Apple School Manager) - 2026/10/29",
     "2.6 (Apple Business) - 2026/9/24",
     "2.5 (Apple Business) - 2026/9/15",
     "1.7 (Apple School Manager) - 2026/9/15",
@@ -17,18 +20,20 @@
   ],
   "endpoints": {
     "GET /v1/apps": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Apps",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "listApps \u00b7 apps list"
     },
     "GET /v1/apps/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Get App Information",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "getApp \u00b7 apps get"
     },
     "GET /v1/auditEvents": {
       "status": "done",
@@ -39,214 +44,244 @@
       "where": "listAuditEvents \u00b7 audit-events, app Audit Events"
     },
     "GET /v1/blueprints": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Blueprints",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.listBlueprints; blueprints list"
     },
     "POST /v1/blueprints": {
-      "status": "todo",
+      "status": "done",
       "title": "Create a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.createBlueprint; blueprints create"
     },
     "DELETE /v1/blueprints/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Delete a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.deleteBlueprint; blueprints delete"
     },
     "GET /v1/blueprints/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Blueprint Information",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.getBlueprint; blueprints get"
     },
     "PATCH /v1/blueprints/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Update a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.updateBlueprint; blueprints update"
     },
     "DELETE /v1/blueprints/{id}/relationships/apps": {
-      "status": "todo",
+      "status": "done",
       "title": "Remove Apps from a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.removeBlueprintLinks(relationship: .apps); blueprints unlink <id> apps"
     },
     "GET /v1/blueprints/{id}/relationships/apps": {
-      "status": "todo",
+      "status": "done",
       "title": "Get App IDs for a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.listBlueprintLinks(relationship: .apps); blueprints links <id> apps"
     },
     "POST /v1/blueprints/{id}/relationships/apps": {
-      "status": "todo",
+      "status": "done",
       "title": "Add Apps to a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.addBlueprintLinks(relationship: .apps); blueprints link <id> apps"
     },
     "DELETE /v1/blueprints/{id}/relationships/configurations": {
-      "status": "todo",
+      "status": "done",
       "title": "Remove Configurations from a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.removeBlueprintLinks(relationship: .configurations); blueprints unlink <id> configurations"
     },
     "GET /v1/blueprints/{id}/relationships/configurations": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Configuration IDs for a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.listBlueprintLinks(relationship: .configurations); blueprints links <id> configurations"
     },
     "POST /v1/blueprints/{id}/relationships/configurations": {
-      "status": "todo",
+      "status": "done",
       "title": "Add Configurations to a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.addBlueprintLinks(relationship: .configurations); blueprints link <id> configurations"
     },
     "DELETE /v1/blueprints/{id}/relationships/orgDevices": {
-      "status": "todo",
+      "status": "done",
       "title": "Remove Devices from a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.removeBlueprintLinks(relationship: .orgDevices); blueprints unlink <id> orgDevices"
     },
     "GET /v1/blueprints/{id}/relationships/orgDevices": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Device IDs for a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.listBlueprintLinks(relationship: .orgDevices); blueprints links <id> orgDevices"
     },
     "POST /v1/blueprints/{id}/relationships/orgDevices": {
-      "status": "todo",
+      "status": "done",
       "title": "Add Devices to a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.addBlueprintLinks(relationship: .orgDevices); blueprints link <id> orgDevices"
     },
     "DELETE /v1/blueprints/{id}/relationships/packages": {
-      "status": "todo",
+      "status": "done",
       "title": "Remove Packages from a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.removeBlueprintLinks(relationship: .packages); blueprints unlink <id> packages"
     },
     "GET /v1/blueprints/{id}/relationships/packages": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Package IDs for a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.listBlueprintLinks(relationship: .packages); blueprints links <id> packages"
     },
     "POST /v1/blueprints/{id}/relationships/packages": {
-      "status": "todo",
+      "status": "done",
       "title": "Add Packages to a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.addBlueprintLinks(relationship: .packages); blueprints link <id> packages"
     },
     "DELETE /v1/blueprints/{id}/relationships/userGroups": {
-      "status": "todo",
+      "status": "done",
       "title": "Remove User Groups from a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.removeBlueprintLinks(relationship: .userGroups); blueprints unlink <id> userGroups"
     },
     "GET /v1/blueprints/{id}/relationships/userGroups": {
-      "status": "todo",
+      "status": "done",
       "title": "Get User Group IDs for a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.listBlueprintLinks(relationship: .userGroups); blueprints links <id> userGroups"
     },
     "POST /v1/blueprints/{id}/relationships/userGroups": {
-      "status": "todo",
+      "status": "done",
       "title": "Add User Groups to a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.addBlueprintLinks(relationship: .userGroups); blueprints link <id> userGroups"
     },
     "DELETE /v1/blueprints/{id}/relationships/users": {
-      "status": "todo",
+      "status": "done",
       "title": "Remove Users from a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.removeBlueprintLinks(relationship: .users); blueprints unlink <id> users"
     },
     "GET /v1/blueprints/{id}/relationships/users": {
-      "status": "todo",
+      "status": "done",
       "title": "Get User IDs for a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.listBlueprintLinks(relationship: .users); blueprints links <id> users"
     },
     "POST /v1/blueprints/{id}/relationships/users": {
-      "status": "todo",
+      "status": "done",
       "title": "Add Users to a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.addBlueprintLinks(relationship: .users); blueprints link <id> users"
     },
     "GET /v1/configurations": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Configurations",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "listConfigurations \u00b7 configurations list"
     },
     "POST /v1/configurations": {
-      "status": "todo",
+      "status": "done",
       "title": "Create a Configuration",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "createConfiguration \u00b7 configurations create"
     },
     "DELETE /v1/configurations/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Delete a Configuration",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "deleteConfiguration \u00b7 configurations delete"
     },
     "GET /v1/configurations/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Configuration Information",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "getConfiguration \u00b7 configurations get"
     },
     "PATCH /v1/configurations/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Update a Configuration",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "updateConfiguration \u00b7 configurations update"
     },
     "GET /v1/mdmDevices": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Devices Enrolled in Apple Device Management Service",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "listMdmEnrolledDevices \u00b7 mdm-devices list"
     },
     "GET /v1/mdmDevices/{id}/details": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Details for a Device Enrolled in Apple Device Management Service",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "getMdmEnrolledDeviceDetails \u00b7 mdm-devices details"
     },
     "GET /v1/mdmServers": {
       "status": "done",
@@ -258,33 +293,37 @@
       "where": "listMdmServers \u00b7 list-mdm-servers, app Servers"
     },
     "POST /v1/mdmServers": {
-      "status": "todo",
+      "status": "done",
       "title": "Create a Device Management Service",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "createMdmServer \u00b7 mdm-servers create"
     },
     "DELETE /v1/mdmServers/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Delete a Device Management Service",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "deleteMdmServer \u00b7 mdm-servers delete"
     },
     "GET /v1/mdmServers/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Device Management Service Information",
       "platforms": [
         "business",
         "school"
-      ]
+      ],
+      "where": "getMdmServer \u00b7 mdm-servers get"
     },
     "PATCH /v1/mdmServers/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Update a Device Management Service",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "updateMdmServer \u00b7 mdm-servers update"
     },
     "GET /v1/mdmServers/{id}/relationships/devices": {
       "status": "done",
@@ -368,74 +407,148 @@
       "where": "getAssignedMdm \u00b7 get-assigned-mdm"
     },
     "GET /v1/organizationalUnits": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Organizational Units",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "listOrganizationalUnits \u00b7 org-units list, app People"
     },
     "GET /v1/organizationalUnits/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Organizational Unit Information",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "getOrganizationalUnit \u00b7 org-units get, app People"
     },
     "GET /v1/organizationalUnits/{id}/relationships/users": {
-      "status": "todo",
-      "title": "Get User IDs for an Organizational Unit",
+      "status": "done",
+      "title": "Get All User IDs for an Organizational Unit",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "listOrganizationalUnitMemberIds \u00b7 org-units members, app People"
     },
     "GET /v1/packages": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Packages",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "listPackages \u00b7 packages list"
     },
     "GET /v1/packages/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Package Information",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "getPackage \u00b7 packages get"
     },
     "GET /v1/userGroups": {
-      "status": "todo",
+      "status": "done",
       "title": "Get User Groups",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "listUserGroups \u00b7 user-groups list, app People"
     },
     "GET /v1/userGroups/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Get User Group Information",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "getUserGroup \u00b7 user-groups get, app People"
     },
     "GET /v1/userGroups/{id}/relationships/users": {
-      "status": "todo",
+      "status": "done",
       "title": "Get User IDs for a User Group",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "listUserGroupMemberIds \u00b7 user-groups members, app People"
     },
     "GET /v1/users": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Users",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "listUsers \u00b7 users list, app People"
     },
     "GET /v1/users/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Get User Information",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "getUser \u00b7 users get, app People"
+    },
+    "POST /v1/webhookDeliveries": {
+      "status": "done",
+      "title": "Create a WebhookDelivery",
+      "platforms": [
+        "business"
+      ],
+      "where": "redeliverWebhookDelivery \u00b7 webhooks redeliver"
+    },
+    "POST /v1/webhookPings": {
+      "status": "done",
+      "title": "Create a WebhookPing",
+      "platforms": [
+        "business"
+      ],
+      "where": "pingWebhook \u00b7 webhooks ping"
+    },
+    "GET /v1/webhooks": {
+      "status": "done",
+      "title": "Get Webhooks",
+      "platforms": [
+        "business"
+      ],
+      "where": "listWebhooks \u00b7 webhooks list"
+    },
+    "POST /v1/webhooks": {
+      "status": "done",
+      "title": "Create a Webhook",
+      "platforms": [
+        "business"
+      ],
+      "where": "createWebhook \u00b7 webhooks create"
+    },
+    "DELETE /v1/webhooks/{id}": {
+      "status": "done",
+      "title": "Delete a Webhook",
+      "platforms": [
+        "business"
+      ],
+      "where": "deleteWebhook \u00b7 webhooks delete"
+    },
+    "GET /v1/webhooks/{id}": {
+      "status": "done",
+      "title": "Get Webhook Information",
+      "platforms": [
+        "business"
+      ],
+      "where": "getWebhook \u00b7 webhooks get"
+    },
+    "PATCH /v1/webhooks/{id}": {
+      "status": "done",
+      "title": "Update a Webhook",
+      "platforms": [
+        "business"
+      ],
+      "where": "updateWebhook \u00b7 webhooks update"
+    },
+    "GET /v1/webhooks/{id}/deliveries": {
+      "status": "done",
+      "title": "Get All Deliveries for a Webhook",
+      "platforms": [
+        "business"
+      ],
+      "where": "listWebhookDeliveries \u00b7 webhooks deliveries"
     }
   },
   "enums": {
@@ -464,7 +577,9 @@
       "ACCOUNT_ACTIVITY",
       "DEVICE_INVENTORY",
       "PURCHASING",
-      "DEVICE_MANAGEMENT"
+      "DEVICE_MANAGEMENT",
+      "ACCESS_MANAGEMENT",
+      "WEBHOOK_ACTIVITY"
     ],
     "AuditEventIdpProtocol": [
       "OIDC",
@@ -501,7 +616,11 @@
       "DEVICE_MANAGEMENT_SETTING",
       "SUBSCRIPTION",
       "DOMAIN",
-      "API_USER"
+      "API_USER",
+      "ROLE",
+      "IDP",
+      "INVITATION",
+      "WEBHOOK"
     ],
     "AuditEventType": [
       "DEVICE_ADDED_TO_ORG",
@@ -537,6 +656,9 @@
       "API_ACCOUNT_KEY_GENERATED",
       "API_ACCOUNT_ROLE_LOCATION_CHANGED",
       "API_ACCOUNT_NAME_CHANGED",
+      "WEBHOOK_CREATED",
+      "WEBHOOK_UPDATED",
+      "WEBHOOK_DELETED",
       "ROLE_CREATED",
       "ROLE_UPDATED",
       "TERMS_ACCEPTED",
@@ -644,6 +766,12 @@
       "DEACTIVATED",
       "LOCKED",
       "LOCKED_FOR_SHARED_IPAD"
+    ],
+    "WebhookEventType": [
+      "ORG_DEVICE_ATTRIBUTE_CHANGED",
+      "ORG_DEVICE_ATTRIBUTE_MIGRATION_DETAILS_CHANGED",
+      "ORG_DEVICE_RELATIONSHIP_ASSIGNED_SERVER_CHANGED",
+      "ORG_DEVICE_RELATIONSHIP_WARRANTY_CHANGED"
     ]
   }
 }

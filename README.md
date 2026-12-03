@@ -22,6 +22,9 @@ Get devices info, assign/unassign MDM servers, and resolve device-to-server assi
 * **NEW**: Activation Lock state via `activation-lock` — whether each device is locked, and whether it is an MDM lock (bypass code escrowed) or a user lock (needs the owner)
 * **NEW (API 1.6 School / 2.3 Business)**: Headless device management service migration — `assign --migration-deadline` schedules a no-erase MDM migration with a deadline, `update-migration-deadline` moves it, `cancel-migration` stops it, and `migration-status` reads each device's `isMdmMigrationCapable` / `mdmMigrationStatus` / `mdmMigrationDeadlineDateTime`
 * **NEW (API 2.4, Apple Business Manager only)**: `release-devices` removes devices from the organization
+* **NEW (Apple Business Manager only)**: Blueprints via `blueprints` — list, create, update and delete blueprints, and link or unlink their apps, configurations, packages, devices, users and user groups
+* **NEW (API 2.8, Apple Business Manager only)**: Webhooks via `webhooks` — create, list, update and delete the webhooks Apple calls when a device's attributes, migration details, assigned server or AppleCare coverage change, send test pings, and list or resend deliveries
+* **NEW (API 2.8, Apple Business Manager only)**: Webhooks via `webhooks` and the app's Webhooks view — create, edit, enable or disable, ping and delete webhooks, browse each one's deliveries and redeliver failed ones
 * **NEW (API 2.0, Apple Business Manager only)**: Organization audit events via `audit-events` — query device/server moves and other org changes by time range and type (e.g. migration verification via `DEVICE_ASSIGNED_TO_SERVER`), in the CLI and the app's Audit Events view
 * **NEW (API 1.5)**: MAC addresses support multiple values (array format) for devices with multiple network interfaces
 * **NEW (API 1.4)**: Wi-Fi, Bluetooth, and built-in Ethernet MAC addresses for macOS
@@ -264,6 +267,250 @@ The primary use is migration verification: after reassigning devices, confirm ea
 
 ```bash
 ./asbmutil audit-events --start 2026-06-01T00:00:00Z --end 2026-06-14T23:59:59Z --subject-id P8R2K47NF5X9
+```
+
+### Webhooks (API 2.8, Apple Business Manager only)
+
+`webhooks` manages the webhooks Apple calls when something about a device changes. A webhook subscribes to one or more event types: `ORG_DEVICE_ATTRIBUTE_CHANGED`, `ORG_DEVICE_ATTRIBUTE_MIGRATION_DETAILS_CHANGED`, `ORG_DEVICE_RELATIONSHIP_ASSIGNED_SERVER_CHANGED` and `ORG_DEVICE_RELATIONSHIP_WARRANTY_CHANGED`. Every subcommand prints JSON on stdout. Webhooks are part of the Apple Business API (2.8+); the School Manager API has no such endpoint, so the command refuses to run against a School Manager credential.
+
+Create a webhook with a name, an HTTPS URL, the events it receives and a shared secret. Apple never returns the secret. To keep it out of shell history, pass it with `--secret-file`, where `-` reads stdin; `--secret` also works and is redacted from the log. Add `--disabled` to create it switched off.
+
+```bash
+./asbmutil webhooks create --name "Inventory sync" --url https://hooks.example.com/abm --events ORG_DEVICE_RELATIONSHIP_ASSIGNED_SERVER_CHANGED,ORG_DEVICE_ATTRIBUTE_CHANGED --secret-file secret.txt
+```
+
+List the organization's webhooks, or show one by ID.
+
+```bash
+./asbmutil webhooks list
+```
+
+```bash
+./asbmutil webhooks get WEBHOOK_ID
+```
+
+`update` sends only the attributes you pass; Apple keeps the rest. `--events` replaces the whole list. `--enable` and `--disable` switch the webhook on or off.
+
+```bash
+./asbmutil webhooks update WEBHOOK_ID --disable
+```
+
+```bash
+./asbmutil webhooks update WEBHOOK_ID --events ORG_DEVICE_RELATIONSHIP_WARRANTY_CHANGED --secret-file new-secret.txt
+```
+
+`ping` sends a test event to the webhook URL. The ping shows up as a delivery whose event has `isPingEvent` set.
+
+```bash
+./asbmutil webhooks ping WEBHOOK_ID
+```
+
+`deliveries` lists the attempts Apple made for a webhook, with the state (`SUCCEEDED`, `FAILED` or `PENDING`), the HTTP status and body your endpoint returned, and any error. Filter by `--state`, and by creation time with `--since` and `--before` (ISO 8601 UTC). `--include-event` adds each delivery's event type and payload.
+
+```bash
+./asbmutil webhooks deliveries WEBHOOK_ID --state FAILED --since 2026-11-01T00:00:00Z --include-event
+```
+
+`redeliver` resends a delivery by its delivery ID; Apple records the resend as a new delivery with `redelivery` set.
+
+```bash
+./asbmutil webhooks redeliver DELIVERY_ID
+```
+
+`delete` removes a webhook permanently and needs `--yes`.
+
+```bash
+./asbmutil webhooks delete WEBHOOK_ID --yes
+```
+
+### Blueprints (Apple Business Manager only)
+
+`blueprints` manages blueprints: named sets of apps, configurations and packages that Apple Business Manager applies to the devices, users and user groups a blueprint links. Every subcommand prints JSON on stdout. Blueprints are part of the Apple Business API, so the command refuses to run against a School Manager credential. Relationship names are `apps`, `configurations`, `packages`, `orgDevices` (device serial numbers), `users` and `userGroups`.
+
+List the organization's blueprints. `--include` adds the linked IDs for the relationships named, and `--relationship-limit` caps how many come back for each.
+
+```bash
+./asbmutil blueprints list --include apps,orgDevices
+```
+
+```bash
+./asbmutil blueprints get BLUEPRINT_ID --include users,userGroups
+```
+
+Create a blueprint with a name, an optional description and, optionally, its first links.
+
+```bash
+./asbmutil blueprints create --name "Front desk iPads" --description "Kiosk apps and settings" --apps APP_ID1,APP_ID2 --devices SERIAL1,SERIAL2
+```
+
+`update` renames a blueprint or changes its description. A relationship option (`--apps`, `--configurations`, `--packages`, `--devices`, `--users`, `--user-groups`) replaces that relationship's links with exactly the IDs given.
+
+```bash
+./asbmutil blueprints update BLUEPRINT_ID --name "Front desk iPads (2027)"
+```
+
+`links` lists every ID a blueprint links for one relationship, following pagination.
+
+```bash
+./asbmutil blueprints links BLUEPRINT_ID orgDevices
+```
+
+`link` adds to a relationship without replacing it, and `unlink` removes from it and needs `--yes`. IDs come as arguments, `--ids` with a comma-separated list, or `--file` with one ID per line or in the first CSV column, where `-` reads stdin. Lists longer than 1,000 are sent in chunks.
+
+```bash
+./asbmutil blueprints link BLUEPRINT_ID orgDevices --file serials.csv
+```
+
+```bash
+./asbmutil blueprints unlink BLUEPRINT_ID users USER_ID1 USER_ID2 --yes
+```
+
+`delete` removes a blueprint permanently and needs `--yes`.
+
+```bash
+./asbmutil blueprints delete BLUEPRINT_ID --yes
+```
+
+### Configurations, apps and packages (Apple Business Manager only)
+
+`configurations`, `apps` and `packages` read and manage what the organization has set up in Apple Business Manager. Every subcommand prints JSON on stdout, and all three refuse to run against a School Manager credential, whose API has no such endpoints.
+
+List configurations, optionally of one type, or show one by ID.
+
+```bash
+./asbmutil configurations list --type CUSTOM_SETTING
+```
+
+```bash
+./asbmutil configurations get CONFIGURATION_ID
+```
+
+Apple returns a custom setting's profile base64-encoded. `--save-profile` writes the decoded .mobileconfig to a file.
+
+```bash
+./asbmutil configurations get CONFIGURATION_ID --save-profile Settings.mobileconfig
+```
+
+Create a custom setting from a .mobileconfig or .plist. The file is uploaded base64-encoded under its own name; `--profile-filename` records a different one. `--platforms` takes `macos`, `ios`, `tvos` and `visionos`, comma-separated. `--type` defaults to `CUSTOM_SETTING`.
+
+```bash
+./asbmutil configurations create --name "Wi-Fi Studio" --profile-file Studio.mobileconfig --platforms macos,ios
+```
+
+`update` sends only what you pass: a new name, platforms, or a replacement profile.
+
+```bash
+./asbmutil configurations update CONFIGURATION_ID --profile-file Studio-v2.mobileconfig
+```
+
+`delete` removes a configuration permanently and needs `--yes`.
+
+```bash
+./asbmutil configurations delete CONFIGURATION_ID --yes
+```
+
+List the organization's apps, or only its custom (B2B) apps, and show one by ID.
+
+```bash
+./asbmutil apps list --custom-only
+```
+
+```bash
+./asbmutil apps get APP_ID
+```
+
+List the organization's packages and show one by ID, with its download URL, hash and bundle IDs.
+
+```bash
+./asbmutil packages list
+```
+
+```bash
+./asbmutil packages get PACKAGE_ID
+```
+
+### Users, user groups and organizational units (Apple Business Manager only)
+
+`users`, `user-groups` and `org-units` read the people in the organization: Managed Apple Accounts with their status, job details and roles, the user groups they belong to, and the organizational units that hold them. Every subcommand prints JSON on stdout, and each list takes `--per-page` and `--total-limit`. These are Apple Business API endpoints, so the commands refuse to run against a School Manager credential. The app shows the same data in its People view.
+
+List the organization's users, optionally only those with one status (`NEW`, `RELEASED`, `ACTIVE`, `DEACTIVATED`, `LOCKED` or `LOCKED_FOR_SHARED_IPAD`).
+
+```bash
+./asbmutil users list --status ACTIVE
+```
+
+Show one user by ID.
+
+```bash
+./asbmutil users get USER_ID
+```
+
+List user groups, or show one by ID.
+
+```bash
+./asbmutil user-groups list
+```
+
+```bash
+./asbmutil user-groups get GROUP_ID
+```
+
+`members` prints the user IDs in a group. `--details` fetches each member's user record instead, one request at a time.
+
+```bash
+./asbmutil user-groups members GROUP_ID --details
+```
+
+Organizational units work the same way.
+
+```bash
+./asbmutil org-units list
+```
+
+```bash
+./asbmutil org-units members OU_ID
+```
+
+### Device management services
+
+`mdm-servers` shows and manages device management services; every subcommand prints JSON. Each one takes a server ID or the server's name. `get` works on Apple School Manager and Apple Business Manager; `create`, `update` and `delete` are Apple Business Manager only. The app's Servers view offers the same create, rename and delete.
+
+`get` returns the full record: status, device count, the product families the server is the default for, whether it may release devices, and when and from where it last connected.
+
+```bash
+./asbmutil mdm-servers get "Production MDM"
+```
+
+`create` needs a name and the MDM server's public key certificate, as a .cer (DER) or .pem file. `--allow-disown` lets the server release devices.
+
+```bash
+./asbmutil mdm-servers create --name "Marketing MDM" --certificate marketing-mdm.cer
+```
+
+`update` sends only what you pass: `--name`, a replacement `--certificate`, `--allow-disown` or `--no-allow-disown`, and `--default-for`, a comma-separated list of product families (`APPLE_TV`, `IPAD`, `IPHONE`, `IPOD`, `MAC`, `VISION`, `WATCH`).
+
+```bash
+./asbmutil mdm-servers update "Marketing MDM" --default-for IPAD,IPHONE
+```
+
+`delete` removes a server permanently and needs `--yes`. Apple refuses while devices are still assigned to it, so unassign them first.
+
+```bash
+./asbmutil mdm-servers delete "Marketing MDM" --yes
+```
+
+### Devices enrolled in Apple Device Management (Apple Business Manager only)
+
+`mdm-devices` reads the devices enrolled in Apple's own device management service. `list` returns each device's ID, name, serial number, product family and enrolled user. The app's Enrolled Devices view shows the same list, with each device's management details in the inspector.
+
+```bash
+./asbmutil mdm-devices list
+```
+
+`details` takes an ID from `list` and returns the device's model, platform, OS version, last check-in, FileVault and firewall state, lock, erase and Lost Mode status, storage and network addresses.
+
+```bash
+./asbmutil mdm-devices details ENROLLED_DEVICE_ID
 ```
 
 ## Profile System
@@ -765,7 +1012,7 @@ scripts/apple-api-watch.py check
 
 ## Requirements
 
-* macOS 14 or newer  
+* macOS 27 or newer  
 * Xcode 16 or newer (Swift 6 toolchain)  
 * AxM API Account
 
